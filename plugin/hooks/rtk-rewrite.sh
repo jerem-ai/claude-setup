@@ -62,8 +62,10 @@ case $EXIT_CODE in
     exit 0
     ;;
   3)
-    # Ask rule matched — rewrite the command but do NOT auto-allow so that
-    # Claude Code prompts the user for confirmation.
+    # Codex requires allow for a rewrite. Keep the original command and its approval.
+    if jq -e '(.turn_id // "") != ""' <<< "$INPUT" >/dev/null; then
+      exit 0
+    fi
     ;;
   *)
     exit 0
